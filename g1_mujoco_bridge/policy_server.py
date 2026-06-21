@@ -1,3 +1,4 @@
+import os 
 import zmq
 import numpy as np
 import jax
@@ -11,7 +12,16 @@ from orbax import checkpoint as ocp
 from ml_collections import config_dict
 
 ENV_NAME = "G1JoystickFlatTerrain"
-CHECKPOINT_PATH = "/home/anto/ros2_ws/src/g1_mujoco_bridge/policy/G1JoystickFlatTerrain-20260618-161017_JAXv2/checkpoints/000149094400"
+
+PACKAGE_DIR = os.path.dirname(os.path.dirname( os.path.abspath(__file__)))
+CHECKPOINT_PATH = os.path.join(
+    PACKAGE_DIR,
+    "policy",
+    "G1JoystickFlatTerrain-20260618-161017_JAXv2",
+    "checkpoints",
+    "000149094400",
+)
+
 
 
 # --- ZMQ ---
